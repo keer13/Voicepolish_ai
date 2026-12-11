@@ -22,3 +22,4 @@ data/
 
 .streamlit/secrets.toml
 test_db.py
+database/db_sqlite_backup.py
