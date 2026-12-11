@@ -3,6 +3,8 @@
 
 VoicePolish AI is an AI-powered web application that helps users improve their written and spoken communication. It converts voice recordings into text, corrects grammar and sentence structure, and generates natural-sounding speech from the improved text.
 
+public url: https://keer13-voicepolish-ai-app-h9idto.streamlit.app
+
 ## ✨ Features
 
 - **Speech-to-Text Conversion:** Converts voice recordings into text using OpenAI Whisper.
