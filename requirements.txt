@@ -1,0 +1,6 @@
+streamlit>=1.39.0
+google-genai>=1.0.0
+openai-whisper
+edge-tts
+python-dotenv
+psycopg2-binary>=2.9.9
