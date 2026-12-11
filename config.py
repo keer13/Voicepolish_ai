@@ -1,25 +1,41 @@
+
 """Central configuration for VoicePolish AI."""
 
 import os
 from pathlib import Path
+import streamlit as st
 from dotenv import load_dotenv
 
-# Base directory of the project
+# Base directory
 BASE_DIR = Path(__file__).resolve().parent
 
-# Load variables from .env into the environment
+# Load local environment variables
 load_dotenv(BASE_DIR / ".env")
 
+
+def get_setting(key, default=""):
+    """Read settings from environment variables or Streamlit secrets."""
+    value = os.getenv(key)
+
+    if value:
+        return value
+
+    try:
+        return st.secrets.get(key, default)
+    except Exception:
+        return default
+
+
 # API Keys
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_API_KEY = get_setting("GEMINI_API_KEY")
+
+# Database
+DATABASE_URL = get_setting("DATABASE_URL")
 
 # Model defaults
 GEMINI_MODEL = "gemini-2.5-flash"
 WHISPER_MODEL = "base"
 DEFAULT_TTS_VOICE = "en-US-AriaNeural"
-
-# Supabase PostgreSQL database
-DATABASE_URL = os.getenv("DATABASE_URL", "")
 
 # Supported writing styles
 WRITING_STYLES = [
